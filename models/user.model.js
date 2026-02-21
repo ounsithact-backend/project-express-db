@@ -18,7 +18,12 @@ const Schema=new mongoose.Schema({
         required:[true,"password is required !"],
         minlength: 8
     },
-    
+    role: { 
+    type: String,
+    enum: ["user", "Admin"],
+    default: "user"
+    },
+
     position:{
         type:String
     }

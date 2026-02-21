@@ -53,4 +53,26 @@ const authGuard=async(req,res,next)=>{
         )
     }
 }
-module.exports=authGuard
+
+const restrictTo = (...roles) => {
+    
+  return (req, res, next) => {
+    
+    if (!req.User || !roles.includes(req.User.role)) {
+        //  console.log(roles)
+      return res.status(403).json({
+        success: false,
+        error: "អ្នកមិនមានសិទ្ធិអនុវត្តសកម្មភាពនេះទេ (Admin Only)!"
+      });
+    }
+    
+    next();
+  };
+};
+
+
+
+module.exports={
+    authGuard,
+    restrictTo
+}

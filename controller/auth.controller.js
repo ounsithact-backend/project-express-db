@@ -5,7 +5,7 @@ const { createToken } = require("../utils/jwt.utils")
 
 const signup= async (req,res,next)=>{
     try {
-        //validate password
+        //validate password 
         if(!req.body.password){
             return res.status(400).json(
                 {
@@ -47,7 +47,7 @@ const signin= async(req,res,next)=>{
         }
             //check if user exist our database or not
           const User=await user.findOne({email})
-            console.log(User)
+             console.log(User)
             if(!User){
                 return res.status(404).json(
                     {
